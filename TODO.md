@@ -1,9 +1,53 @@
-# TaskRoutes Implementation Plan Progress
+# Taskly — Full Stack Todo App
 
-## Plan Steps:
-- [x] User approved the plan  
-- [x] Step 1: Implement CRUD routes in backend/routes/taskRoutes.js ✅
-- [x] Step 2: Verified server.js mounting (/api/task with auth) and routes ready for testing ✅
-- [x] Step 3: Task completed
+A full stack todo application built with React, Node.js, Express, and MongoDB.
 
-## Status: ✅ COMPLETE - taskRoutes fully implemented and integrated
+## Tech Stack
+
+**Frontend:**
+- React.js
+- React Router
+- Axios
+- Context API
+
+**Backend:**
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT Authentication
+- bcrypt
+
+## Features
+- User registration and login
+- JWT authentication
+- Create, read, update, delete tasks
+- Filter tasks by status and priority
+- Search and sort tasks
+- Responsive design
+
+## Setup Instructions
+
+### Backend
+```bash
+cd backend
+npm install
+cp .env.example .env
+# Fill in your .env values
+node server.js
+```
+
+### Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+## Environment Variables
+
+Create `.env` file in backend folder:
+```
+PORT=5000
+MONGO_URI=your_mongodb_uri
+JWT_SECRET=your_jwt_secret
