@@ -1,0 +1,228 @@
+.home-reg {
+    width: 100%;
+    height: 780px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    animation: st 1s ease-in-out;
+}
+
+@keyframes st {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.home-reg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../assets/register.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(5px);
+    z-index: 0;
+}
+
+.home-reg .taskly {
+    top: 2%;
+    left: 12%;
+    position: absolute;
+    z-index: 1;
+    color: rgb(42, 16, 171);
+    font-size: 3rem;
+    font-weight: 900;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Main card container ── */
+.con {
+    width: 80%;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ── Image side ── */
+img {
+    width: 100%;
+    height: 150%;
+    z-index: 0;
+    position: relative;
+    object-fit: cover;
+    animation: imgFade 5s linear;
+    transition: transform 0.6s ease-in-out;
+    background-repeat: no-repeat;
+    object-fit: cover;
+}
+
+@keyframes imgFade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* Zoom image on hover */
+.con:hover img {
+    transform: scale(1.05);
+}
+
+/* ── Text overlay on image ── */
+.txt {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 66%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0);
+    opacity: 0;
+    transition: all 0.4s ease-in-out;
+    z-index: 2;
+}
+
+.txt > h1 {
+    font-size: 2rem;
+    color: white;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.txt > p {
+    width: 50%;
+    color: white;
+    text-align: center;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Show text overlay on hover */
+.con:hover .txt {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* ── Register form side ── */
+.register {
+    z-index: 10;
+    width: 40%;
+    min-width: 300px;
+    background-color: white;
+    border-radius: 0px 10px 10px 0px;
+    text-align: center;
+    padding: 30px 20px;
+    animation: reg 2s linear;
+}
+
+@keyframes reg {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0%);
+        opacity: 1;
+    }
+}
+
+.register h1 {
+    font-weight: 900;
+    color: rgb(84, 38, 38);
+    margin-bottom: 20px;
+}
+
+.register form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 20px;
+}
+
+.register input {
+    padding: 10px 14px;
+    border: 1px solid rgb(191, 197, 197);
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border 0.3s ease;
+}
+
+.register input:focus {
+    border: 1.5px solid rgb(42, 16, 171);
+}
+
+.register button[type='submit'] {
+    padding: 10px;
+    background-color: rgb(84, 38, 38);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.register button[type='submit']:hover {
+    background-color: rgb(42, 16, 171);
+    transform: scale(1.03);
+}
+
+.register hr {
+    margin: 10px 0;
+    border: none;
+    border-top: 1px solid rgb(220, 220, 220);
+}
+
+h4 > a {
+    color: rgb(42, 16, 171);
+    font-weight: 900;
+    text-decoration: none;
+}
+
+h4 > a:hover {
+    text-decoration: underline;
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+    .home-reg {
+        height: auto;
+        padding: 20px 0;
+    }
+
+    .con {
+        flex-direction: column;
+        width: 95%;
+    }
+
+    img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+    }
+
+    .txt {
+        width: 100%;
+        height: 250px;
+        
+    }
+
+    .register {
+        width: 100%;
+        border-radius: 0px 0px 10px 10px;
+        padding: 20px;
+    }
+
+    .home-reg .taskly {
+        font-size: 2rem;
+        left: 5%;
+    }
+}
