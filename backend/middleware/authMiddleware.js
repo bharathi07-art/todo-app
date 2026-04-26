@@ -8,7 +8,7 @@ const authMiddleware = (req, res, next) => {
     //check if token exists
     if(!authHeader || !authHeader.startsWith('Bearer')){
         return res.status(401)
-        .json({error:"access denied. No tokens provided.",});
+        .json({message:"access denied. No tokens provided.",});
     };
      
     // split or extract the token from bearer
@@ -21,7 +21,7 @@ const authMiddleware = (req, res, next) => {
         next();
     }
     catch(err){
-        return res.status(401).json({error: "Invalid or expired token. Please login again.",});
+        return res.status(401).json({message: "Invalid or expired token. Please login again.",});
     }
 }
 

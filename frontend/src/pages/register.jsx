@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/authContext";
 import "../styles/register.css";
-import registerImg from "../assets/register.jpg"; // ✅ renamed to avoid conflict
+import registerImg from "../assets/register.jpg";
 
 function Register() {
   const { register, loading } = useAuth();
@@ -10,95 +10,121 @@ function Register() {
 
   const [formData, setFormData] = useState({
     username: "",
-    email:    "",
+    email: "",
     password: "",
   });
 
   const [formError, setFormError] = useState("");
 
-  // ── Handle input change ──────────────────────────────
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // ── Handle form submit ───────────────────────────────
   const handleSubmit = async (e) => {
     e.preventDefault();
     setFormError("");
 
-    // Frontend validation
     if (!formData.username || !formData.email || !formData.password) {
       return setFormError("Please fill all the fields");
     }
+
     if (formData.password.length < 8) {
       return setFormError("Password must be at least 8 characters");
     }
 
-    // Call register from AuthContext
     const result = await register(formData);
 
     if (result.success) {
-      navigate("/dashboard"); // redirect to dashboard
+      navigate("/dashboard");
     } else {
       setFormError(result.message);
     }
   };
 
   return (
-    <div className="home-reg">
+    <div className="home-reg" role="main" aria-label="Register page">
       <h1 className="taskly">Taskly</h1>
-      <div className="con">
 
-        {/* Left image side */}
+      <div className="con">
+        {/* Image Section */}
         <div className="img">
-          <img src={registerImg} alt="register" /> {/* ✅ renamed */}
+          <img
+            src={registerImg}
+            alt="Person organizing tasks"
+            loading="lazy"
+          />
           <div className="txt">
-            <h1>Register</h1>
-            <p>Create your account and start managing your tasks today.</p>
+            <h2>Register</h2>
+            <p>
+              Create your account and start managing your tasks today.
+            </p>
           </div>
         </div>
 
-        {/* Right form side */}
+        {/* Register Form */}
         <div className="register">
-          <h1>Register</h1>
+          <h2>Register</h2>
 
-          {/* Error message */}
           {formError && (
-            <p style={{ color: "#DC2626", fontSize: "13px", marginBottom: "10px" }}>
+            <p
+              role="alert"
+              style={{
+                color: "#DC2626",
+                fontSize: "13px",
+                marginBottom: "10px",
+              }}
+            >
               {formError}
             </p>
           )}
 
-          {/* ✅ form connected to handleSubmit */}
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} noValidate>
             <input
               type="text"
               name="username"
               placeholder="Username"
               value={formData.username}
               onChange={handleChange}
+              required
+              aria-label="Username"
+              autoComplete="username"
             />
+
             <input
               type="email"
               name="email"
               placeholder="Email"
               value={formData.email}
               onChange={handleChange}
+              required
+              aria-label="Email address"
+              autoComplete="email"
             />
+
             <input
               type="password"
               name="password"
               placeholder="Password"
               value={formData.password}
               onChange={handleChange}
+              required
+              aria-label="Password"
+              autoComplete="new-password"
             />
-            <button type="submit" disabled={loading}>
+
+            <button
+              type="submit"
+              disabled={loading}
+              aria-label="Register button"
+            >
               {loading ? "Creating account..." : "Register"}
             </button>
+
             <hr />
+
             <h4 style={{ color: "black" }}>
               Already have an account?{" "}
-              <Link to="/login">Login</Link> {/* ✅ using Link not <a> */}
+              <Link to="/login">Login</Link>
             </h4>
           </form>
         </div>

@@ -1,11 +1,4 @@
-:root {
-  --primary: #2ebdd6;
-  --primary-dark: #1a9ab8;
-  --secondary: #ccc;
-  --btn-border: rgb(191, 197, 197);
-}
-
-.landpage{
+.landpage {
   height: auto;
   background-color: rgb(72, 71, 71);
   color: white;
@@ -14,7 +7,7 @@
   animation: fadeIn 1s ease-out;
 }
 
-nav {
+.landpage nav {
   display: flex;
   justify-content: space-between;
   padding: 10px;
@@ -22,75 +15,77 @@ nav {
   border-bottom: 1px solid rgb(157, 156, 156);
 }
 
-.home {
+.landpage .home {
   background-color: transparent;
-  color: var(--secondary);
+  color: #ccc;
   font-size: 1.3rem;
   width: 50px;
   border: none;
+  cursor: pointer;
 }
 
-.home:hover {
+.landpage .home:hover {
   border-bottom: 5px solid rgb(46, 189, 214);
   border-radius: 10px;
-  color: var(--primary);
+  color: #2ebdd6;
 }
 
-.tsk {
-  font-family: Söhne;
+.landpage .tsk {
   background: transparent;
-  color: var(--primary);
+  color: #2ebdd6;
   font-weight: bolder;
   font-size: 2rem;
   width: 300px;
-  place-items: center;
-  place-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
 }
 
-.lo {
+.landpage .lo {
   width: 700px;
-  place-content: end;
   display: flex;
+  justify-content: flex-end;
+  align-items: center;
   margin-left: 50px;
 }
 
-.lo button{
-  background-color:transparent;
+.landpage .lo button {
+  background-color: transparent;
   width: 100px;
   display: flex;
   border-radius: 8px;
-  border:1px solid rgb(191, 197, 197);
+  border: 1px solid rgb(191, 197, 197);
   font-weight: 700;
   font-size: 1.02rem;
-  place-items: center;
-  place-content: center;
+  align-items: center;
+  justify-content: center;
   transition: all 0.3s ease-in-out;
-  
+  cursor: pointer;
 }
 
-
-.lo button:hover {
+.landpage .lo button:hover {
   animation: pulse 0.6s ease-in-out;
   box-shadow: 0 0 15px rgba(46, 189, 214, 0.5);
   color: white;
   transform: scale(1.03);
 }
 
-.lo button:active:hover{
+.landpage .lo button:active:hover {
   border: 1.5px solid white;
   color: rgb(95, 95, 95);
 }
 
-button:nth-child(1) {
+.landpage .lo button:nth-child(1) {
   gap: 10px;
   margin-right: 40px;
 }
 
-.lo button:nth-child(2){
+.landpage .lo button:nth-child(2) {
   margin-right: 10px;
 }
 
-/* ── Scroll Animation Base ── */
+/* Scroll Animation Base */
 .scroll-animate {
   opacity: 0;
   transform: translateY(40px);
@@ -102,12 +97,10 @@ button:nth-child(1) {
   transform: translateY(0);
 }
 
-/* Staggered delay for feature cards */
 .scroll-animate.delay-1 { transition-delay: 0.1s; }
 .scroll-animate.delay-2 { transition-delay: 0.25s; }
 .scroll-animate.delay-3 { transition-delay: 0.4s; }
 
-/* Fade in from left */
 .scroll-slide-left {
   opacity: 0;
   transform: translateX(-40px);
@@ -119,7 +112,6 @@ button:nth-child(1) {
   transform: translateX(0);
 }
 
-/* Fade in from right */
 .scroll-slide-right {
   opacity: 0;
   transform: translateX(40px);
@@ -131,12 +123,12 @@ button:nth-child(1) {
   transform: translateX(0);
 }
 
-/* ── Hero section ── */
-.hm-container{
+/* Hero section */
+.landpage .hm-container {
   display: flex;
   flex-direction: column;
   width: 100%;
-  height: 700px;
+  min-height: 700px;
   justify-content: center;
   align-items: center;
   gap: 10px;
@@ -144,27 +136,28 @@ button:nth-child(1) {
   animation: slideUp 0.8s ease-out;
 }
 
-.hm-container p {
-  width: 400px;
+.landpage .hm-container p {
+  max-width: 400px;
   text-align: center;
   font-size: 1rem;
 }
 
-.hm-container button {
-  padding: 10px;
+.landpage .hm-container button {
+  padding: 10px 20px;
   background-color: transparent;
   border-radius: 8px;
-  border: 1px solid var(--btn-border);
+  border: 1px solid rgb(191, 197, 197);
   color: white;
+  cursor: pointer;
 }
 
-.hm-container button:hover {
+.landpage .hm-container button:hover {
   transform: scale(1.03);
   transition: all 0.3s ease-in;
 }
 
-/* ── Task Box ── */
-.tsk-box{
+/* Task Box */
+.landpage .tsk-box {
   background-color: rgb(59, 58, 58);
   border: none;
   border-radius: 8px;
@@ -179,11 +172,7 @@ button:nth-child(1) {
   animation: slideUp 1s ease-out 0.2s both;
 }
 
-.tsk li {
-  color: white;
-}
-
-.tsk-box div {
+.landpage .tsk-box div {
   background-color: transparent;
   border-radius: 8px;
   padding: 10px;
@@ -195,12 +184,12 @@ button:nth-child(1) {
   align-items: center;
 }
 
-.tsk-box div:hover {
+.landpage .tsk-box div:hover {
   transform: scale(1.03);
   transition: all 0.3s ease-in;
 }
 
-.tsk-box div input {
+.landpage .tsk-box div input {
   border-radius: 8px;
   padding: 5px;
   background-color: transparent;
@@ -208,133 +197,109 @@ button:nth-child(1) {
   border: none;
 }
 
-.tsk-box div p,
-.tsk-box div li,
-.tsk-box div input {
+.landpage .tsk-box div p,
+.landpage .tsk-box div span,
+.landpage .tsk-box div input {
   display: inline;
 }
 
-/* ── Features ── */
-.features {
+/* Features */
+.landpage .features {
   background-color: rgb(37, 37, 37);
-  height: 300px;
+  min-height: 300px;
   border-radius: 10px;
+  padding: 20px;
 }
 
-.fe-btns {
+.landpage .fe-btns {
   margin-top: 40px;
   display: flex;
   gap: 100px;
-  place-content: center;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
-.fe-btn {
+.landpage .fe-btn {
   width: 250px;
   height: auto;
   background-color: rgb(104, 103, 101);
   border-radius: 8px;
   padding: 15px;
-  place-content: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
-.features h1 {
+.landpage .features h2 {
   color: white;
   text-align: center;
 }
 
-.fe-btn h2 {
+.landpage .fe-btn h3 {
   color: white;
   text-align: center;
   margin-bottom: 10px;
 }
 
-.fe-btn p {
+.landpage .fe-btn p {
   color: rgb(200, 199, 199);
   padding-top: 6px;
+  text-align: center;
 }
 
-.fe-btn i {
+.landpage .fe-btn i {
   border: 0.5px solid rgb(191, 197, 197);
-  color: var(--primary);
+  color: #2ebdd6;
   background-color: white;
   border-radius: 8px;
   padding: 5px;
   margin-bottom: 15px;
 }
 
-.fe-btn:hover{
+.landpage .fe-btn:hover {
   animation: bounceLight 0.6s ease-out;
   transform: scale(1.05);
 }
 
-.fe-btn:hover i{
+.landpage .fe-btn:hover i {
   transform: scale(1.2);
   transition: all 0.3s ease-in;
   color: white;
-  background-color: var(--primary);
+  background-color: #2ebdd6;
 }
 
-footer {
+.landpage footer {
   color: white;
   background-color: transparent;
   text-align: center;
   padding: 10px;
 }
 
-/* ── Side Panel ── */
-.sidepanel{
+/* Side Panel */
+.landpage .sidepanel {
   background-color: rgb(33, 32, 32);
   width: 300px;
   height: 775px;
   border-radius: 8px;
-  position: absolute;
+  position: fixed;
   top: 0;
   left: -300px;
   transition: left 0.4s ease-out;
+  z-index: 100;
 }
 
-.sidepanel.active {
-  animation: slideIn 0.4s ease-out forwards;
+.landpage .sidepanel.active {
+  left: 0;
 }
 
-@keyframes slideIn {
-  from { left: -300px; }
-  to { left: 0; }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-}
-
-@keyframes bounceLight {
-  0%, 60%, 100% { transform: translateY(0); }
-  30% { transform: translateY(-10px); }
-}
-
-.sidepanel h1 {
-  color: var(--primary-dark);
+.landpage .sidepanel h2 {
+  color: #1a9ab8;
   text-align: center;
   padding: 20px;
 }
 
-.sidepanel .close {
+.landpage .sidepanel .close {
   background-color: transparent;
   color: white;
   border: none;
@@ -343,16 +308,16 @@ footer {
   position: absolute;
   top: 20px;
   right: 20px;
+  cursor: pointer;
 }
 
-.sidepanel .close:hover {
-  transform: scale(1.2);
+.landpage .sidepanel .close:hover {
+  transform: scale(1.2) rotate(90deg);
   color: red;
-  transform: rotate(90deg);
   transition: all 0.3s ease-in;
 }
 
-.tasks {
+.landpage .tasks {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -361,7 +326,7 @@ footer {
   list-style: none;
 }
 
-.tasks button {
+.landpage .tasks button {
   background-color: transparent;
   color: white;
   border: none;
@@ -374,32 +339,33 @@ footer {
   width: 220px;
   opacity: 0;
   animation: fadeIn 0.5s ease-out forwards;
+  cursor: pointer;
 }
 
-.tasks button li {
+.landpage .tasks button span:first-child {
   font-size: 1.2rem;
   font-weight: 500;
 }
 
-.tasks button:nth-child(1) { animation-delay: 0.1s; }
-.tasks button:nth-child(2) { animation-delay: 0.2s; }
-.tasks button:nth-child(3) { animation-delay: 0.3s; }
+.landpage .tasks button:nth-child(1) { animation-delay: 0.1s; }
+.landpage .tasks button:nth-child(2) { animation-delay: 0.2s; }
+.landpage .tasks button:nth-child(3) { animation-delay: 0.3s; }
+.landpage .tasks button:nth-child(4) { animation-delay: 0.4s; }
 
-.tasks button:hover {
+.landpage .tasks button:hover {
   background-color: white;
   color: black;
   border: none;
   border-radius: 8px;
-
 }
 
-.tasks button:hover span {
+.landpage .tasks button:hover span:last-child {
   background-color: black;
   color: white;
 }
 
-.tasks button span {
-  background-color: var(--primary);
+.landpage .tasks button span:last-child {
+  background-color: #2ebdd6;
   color: white;
   padding: 7px;
   border-radius: 50%;
@@ -411,102 +377,106 @@ footer {
   font-weight: 900;
 }
 
-/* ── Mobile ── */
-@media (max-width: 400px) {
-  
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes bounceLight {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-10px); }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
   .landpage {
-    height: auto;
-    width: 400px;
-    transition: all 0.3s ease-in;
-  }
-
-  nav {
-    width: 350px;
-    height: auto;
-    display: flex;
-    padding: none;
-    align-items: center;
-  }
-
-  .home {
-    width: 40px;
-    font-size: 2rem;
-  }
-
-  .tsk {
-    width: 100px;
-    font-size: 2rem;
     padding: 5px;
   }
 
-  .lo {
-    display: flex;
-    flex-direction: column;
-    width: 100px;
+  .landpage nav {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 5px;
+  }
+
+  .landpage .tsk {
+    width: auto;
+    font-size: 1.5rem;
+  }
+
+  .landpage .lo {
+    width: 100%;
     margin-left: 0;
+    justify-content: center;
     gap: 10px;
+    margin-top: 10px;
   }
 
-  .lo button {
-    width: 100px;
-    padding: 10px;
+  .landpage .lo button {
+    width: 80px;
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+
+  .landpage .lo button:nth-child(1) {
+    margin-right: 10px;
+  }
+
+  .landpage .hm-container {
+    min-height: auto;
+    padding: 20px 10px;
     font-size: 1rem;
-    color: white;
   }
 
-  .hm-container {
-    width: 350px;
-    height: auto;
-    padding: 20px;
-  }
-
-  .hm-container h1 {
+  .landpage .hm-container h1 {
     font-size: 1.8rem;
-  }
-
-  .hm-container h2 {
-    font-size: 1.2rem;
-  }
-
-  .hm-container p {
-    width: 300px;
-    font-size: 1.1rem;
-    margin-bottom: 10px;
-  }
-
-  .tsk-box {
-    width: 350px;
-    padding: 15px;
-    height: auto;
-  }
-
-  .tsk-box div p {
-    font-size: 1rem;
     text-align: center;
   }
 
-  .features {
-    
-    height: auto;
-    padding: 20px;
-    margin-top: 20px;
+  .landpage .hm-container h2 {
+    font-size: 1.2rem;
   }
 
-  .fe-btns {
-    width: 350px;
-    display: flex;
-    flex-grow: 1;
-    flex-direction: column;
+  .landpage .hm-container p {
+    max-width: 90%;
+  }
+
+  .landpage .tsk-box {
+    width: 100%;
+    max-width: 350px;
+    margin-top: 30px;
+  }
+
+  .landpage .tsk-box div {
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+  }
+
+  .landpage .features {
+    min-height: auto;
+    padding: 20px 10px;
+  }
+
+  .landpage .fe-btns {
     gap: 20px;
   }
 
-  .fe-btn {
-    width: 350px;
-    height: auto;
-    padding: 15px;
+  .landpage .fe-btn {
+    width: 100%;
+    max-width: 300px;
   }
 
-  .sidepanel {
-    height: 700px;
+  .landpage .sidepanel {
+    height: 100vh;
   }
 }

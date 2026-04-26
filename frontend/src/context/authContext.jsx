@@ -19,12 +19,14 @@ export const AuthProvider = ({ children }) => {
     setError(null);
     try {
       const res = await registerUser(formData);
-      const { token, message } = res.data;
+      const { token, message, user } = res.data;
 
-      // Save token to localStorage
+      // Save token & user to localStorage
       localStorage.setItem("token", token);
+      localStorage.setItem("user", JSON.stringify(user));
 
       setToken(token);
+      setUser(user);
       return { success: true, message };
     } catch (err) {
       const msg = err.response?.data?.message || "Registration failed";
@@ -41,12 +43,14 @@ export const AuthProvider = ({ children }) => {
     setError(null);
     try {
       const res = await loginUser(formData);
-      const { token, message } = res.data;
+      const { token, message, user } = res.data;
 
-      // Save token to localStorage
+      // Save token & user to localStorage
       localStorage.setItem("token", token);
+      localStorage.setItem("user", JSON.stringify(user));
 
       setToken(token);
+      setUser(user);
       return { success: true, message };
     } catch (err) {
       const msg = err.response?.data?.message || "Login failed";

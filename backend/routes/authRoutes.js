@@ -1,4 +1,4 @@
-import express from 'express';
+import express from "express";
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 import bcrypt from "bcrypt";
@@ -10,25 +10,35 @@ const generateToken = (id) => {
 const router = express.Router();
 
 // ── Register ─────────────────────────────────────────────
-router.post('/register', async (req, res) => {
+router.post("/register", async (req, res, next) => {
   const { username, email, password } = req.body;
   try {
-    // Check all fields
     if (!username || !email || !password) {
       return res.status(400).json({ message: "Please fill all the fields" });
     }
 
-    // Check if user exists
-    const userExist = await User.findOne({ email });
-    if (userExist) {
-      return res.status(400).json({ message: "User already exists! Please login" });
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return res.status(400).json({ message: "Please enter a valid email address" });
     }
 
-    // ✅ Pass plain password
-    // User.js pre-save hook will hash it once automatically
+    if (password.length < 8) {
+      return res.status(400).json({ message: "Password must be at least 8 characters long" });
+    }
+
+    const userExist = await User.findOne({ email });
+    if (userExist) {
+      return res.status(409).json({ message: "User already exists! Please login" });
+    }
+
+    const usernameExist = await User.findOne({ username: username.trim() });
+    if (usernameExist) {
+      return res.status(409).json({ message: "Username already taken. Please choose another one." });
+    }
+
     const newUser = await User.create({
-      username,
-      email,
+      username: username.trim(),
+      email: email.trim().toLowerCase(),
       password,
     });
 
@@ -38,41 +48,35 @@ router.post('/register', async (req, res) => {
       success: true,
       message: "User registered successfully",
       token,
+      user: {
+        _id: newUser._id,
+        username: newUser.username,
+        email: newUser.email,
+      },
     });
-
   } catch (err) {
-    console.log("Register Error:", err);
-    res.status(500).json({ message: "Server error", error: err.message });
+    next(err);
   }
 });
 
 // ── Login ─────────────────────────────────────────────────
-router.post('/login', async (req, res) => {
+router.post("/login", async (req, res, next) => {
   const { email, password } = req.body;
   try {
-    console.log("=== LOGIN DEBUG ===");
-    console.log("1. email received:", email);
-    console.log("2. password received:", password);
-
-    const userExist = await User.findOne({ email });
-    
-    console.log("3. user found:", userExist ? "YES" : "NO");
-    
-    if (!userExist) {
-      return res.status(400).json({ message: "User does not exist! Please register" });
+    if (!email || !password) {
+      return res.status(400).json({ message: "Please provide email and password" });
     }
 
-    console.log("4. stored password hash:", userExist.password);
-    console.log("5. password length:", userExist.password.length);
+    const userExist = await User.findOne({ email: email.trim().toLowerCase() }).select("+password");
+    if (!userExist) {
+      return res.status(401).json({ message: "Invalid credentials" });
+    }
 
     const matched = await bcrypt.compare(password, userExist.password);
-    
-    console.log("6. password matched:", matched);
-
     if (!matched) {
       return res.status(401).json({
         success: false,
-        message: "Invalid credentials"
+        message: "Invalid credentials",
       });
     }
 
@@ -82,16 +86,15 @@ router.post('/login', async (req, res) => {
       success: true,
       message: "Login successful",
       token,
+      user: {
+        _id: userExist._id,
+        username: userExist.username,
+        email: userExist.email,
+      },
     });
-
   } catch (err) {
-    console.log("Login Error:", err);
-    res.status(500).json({ message: "Server error", error: err.message });
+    next(err);
   }
-});
-router.get('/deleteall', async (req, res) => {
-  await User.deleteMany({});
-  res.json({ message: "All users deleted" });
 });
 
 export default router;
